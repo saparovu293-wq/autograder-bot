@@ -37,7 +37,7 @@ Telegram bot that reviews student PDF submissions using a teacher-provided topic
    pip install -r requirements.txt
    ```
 
-4. Copy `.env.example` to `.env` and fill in your keys. The application reads environment variables; if you use a local `.env` file, export its values in your shell or load it with your preferred environment manager.
+4. Copy `.env.example` to `.env` and fill in your keys. The application automatically loads `.env` using `python-dotenv`. Keep `.env` private; it is excluded by `.gitignore`.
 
 5. Start the bot after setting `BOT_TOKEN` and `GEMINI_API_KEY`:
 
@@ -84,7 +84,7 @@ This bot uses Telegram long polling, so it should run as a background/always-on 
    pip install -r requirements.txt
    ```
 
-4. Configure `BOT_TOKEN` and `GEMINI_API_KEY` as environment variables in the task's startup command or a protected environment file outside the public repository.
+4. Create a `.env` file in `/home/YOUR_USERNAME/autograder-bot/` with `BOT_TOKEN`, `GEMINI_API_KEY`, and optional `GEMINI_MODEL`. The bot automatically loads this file. Keep it out of GitHub.
 5. Configure an Always-on task to run `python /home/YOUR_USERNAME/autograder-bot/bot.py` using the virtual environment's Python executable.
 
 Always-on task availability depends on the PythonAnywhere account plan. Do not commit real API keys or bot tokens to GitHub.
