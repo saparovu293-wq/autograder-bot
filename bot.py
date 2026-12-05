@@ -7,6 +7,10 @@ import re
 from io import BytesIO
 from typing import Any
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 from aiohttp import web
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.filters import CommandStart
