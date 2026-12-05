@@ -9,7 +9,7 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 from aiohttp import web
 from aiogram import Bot, Dispatcher, F, Router
